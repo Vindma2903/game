@@ -1,0 +1,17 @@
+﻿services:
+  postgres:
+    image: postgres:16
+    container_name: merge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: merge_game
+      POSTGRES_USER: merge_user
+      POSTGRES_PASSWORD: merge_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
